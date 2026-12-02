@@ -1,4 +1,4 @@
--- UNUSEDGEAR 1.2.7
+-- UNUSEDGEAR 1.2.8
 UNUSEDGEAR_SLUG, UnusedGear = ...
 UNUSEDGEAR_MSG_ADDONNAME    = C_AddOns.GetAddOnMetadata( UNUSEDGEAR_SLUG, "Title" )
 UNUSEDGEAR_MSG_VERSION      = C_AddOns.GetAddOnMetadata( UNUSEDGEAR_SLUG, "Version" )
@@ -216,9 +216,9 @@ moveTests = {
 	{ function( itemStruct ) return not UnusedGear.myIgnoreItems[itemStruct.itemID]; end, nil, "Ignored" },
 	{ function( itemStruct ) return( itemStruct.quality and itemStruct.quality < 6 ); end, nil, "Rarity is too high" },
 	{ function( itemStruct )
-	 		_, _, _, _, _, iType, iSubType = C_Item.GetItemInfo( itemStruct.hyperlink )
-	 		iArmorType = UnusedGear.armorTypes[ iSubType ]
-	 		return( ( iType == "Armor" and iArmorType ) or iType == "Weapon" or iSubType == "Shields" )
+			_, _, _, _, _, iType, iSubType = C_Item.GetItemInfo( itemStruct.hyperlink )
+			iArmorType = UnusedGear.armorTypes[ iSubType ]
+			return( ( iType == "Armor" and iArmorType ) or iType == "Weapon" or iSubType == "Shields" )
 	 	end, "Armor, weapon, or shield", nil }, --"non equipable item" },
 	{ function( itemStruct ) _, _, _, _, itemMinLevel = C_Item.GetItemInfo( itemStruct.hyperlink ); return( itemMinLevel <= UnitLevel( "player" ) ); end,
 	 		"item can be used", "item too high to use" },
